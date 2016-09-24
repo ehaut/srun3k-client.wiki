@@ -36,11 +36,29 @@ UDP Keep-alive使用了udp协议，每隔一段时间与认证服务器进行交
 
 其中，`action`为`login`表示这个操作是登录操作；`username`是加密过后的用户名，`password`是加密过后的密码；`ac_id`是一个不确定的值，目前发现有`1`和`2`这两种取值，但是曾经有一段时间我测试的`ac_id`是`6`，所以这个值随时有可能被修改。
 
-#### 用户名加密
-*TODO*
+#### 加密
+考虑到文章篇幅的原因，我也不详细解释到底是怎么加密的了，直接上代码好了。由于不知道大家使用的是何种编程语言，这里的示例代码使用了简单易学的`Python`语言。
 
-#### 密码加密
-*TODO*
+**用户名加密**：
+```python
+def username_encrypt(username):
+    result = '{SRUN3}\r\n'
+    return result + ''.join([chr(ord(x) + 4) for x in username])
+```
+
+**密码加密**：
+```python
+def password_encrypt(password, key='1234567890'):
+    result = ''
+    for i in range(len(password)):
+        ki = ord(password[i]) ^ ord(key[len(key) - i % len(key) - 1])
+        _l = chr((ki & 0x0F) + 0x36)
+        _h = chr((ki >> 4 & 0x0F) + 0x63)
+
+        if i % 2 == 0: result += _l + _h
+        else: result += _h + _l
+    return result
+```
 
 ### 登出
 *TODO*
