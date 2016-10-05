@@ -75,7 +75,7 @@ def password_encrypt(password, key='1234567890'):
 
 | 参数名         | 值            |
 | ------------- |:-------------:|
-| `action`      | `logoout`     |
+| `action`      | `logout`     |
 | `username`    | (账号)        |
 | `type`        | `2`           |
 | `ac_id`       | (与登录的 `ac_id` 值一致 ) |
